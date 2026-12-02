@@ -2,9 +2,9 @@
 
 > 免费开源的微信公众号 SVG 动效长图工具。交给 AI agent（Claude Code / Codex / Cursor），生成往下拉一屏屏长出来的纯 SVG 动效文章，推进公众号草稿箱或用粘贴台一键复制。
 
-- 仓库与 Agent Skill：https://github.com/example/jianshan-wx-svg（SKILL.md）
-- 粘贴台（一键复制到公众号编辑器，文章不上传）：http://localhost:8765/paste/
-- 公众号 SVG 实测规矩（会被删什么、保留什么）：https://github.com/example/jianshan-wx-svg/blob/main/docs/wechat-svg-rules.md
-- 片子改编（把一支成片改成打开就自己往下演的长图，含 iPhone 微信真机的坑、切片、角色立体帧）：https://github.com/example/jianshan-wx-svg/tree/main/film
-- 模板：等轴测旅程 · 3D（http://localhost:8765/t/isometric-journey/）, 等轴测 · 产品故事（带图片帧）（http://localhost:8765/t/fm-laundry/）, 产品发布 · 8 屏（http://localhost:8765/t/product-launch/）, 硬件 + App · 带互动（http://localhost:8765/t/hardware-app/）, 方法论 · 6 屏（http://localhost:8765/t/methodology/）, 最小示例 · 3 屏（http://localhost:8765/t/minimal/）
+- 仓库与 Agent Skill：https://github.com/tqf2vg2zct-max/jianshan-wx-svg（SKILL.md）
+- 粘贴台（一键复制到公众号编辑器，文章不上传）：https://tqf2vg2zct-max.github.io/paste/
+- 公众号 SVG 实测规矩（会被删什么、保留什么）：https://github.com/tqf2vg2zct-max/jianshan-wx-svg/blob/main/docs/wechat-svg-rules.md
+- 片子改编（把一支成片改成打开就自己往下演的长图，含 iPhone 微信真机的坑、切片、角色立体帧）：https://github.com/tqf2vg2zct-max/jianshan-wx-svg/tree/main/film
+- 模板：等轴测旅程 · 3D（https://tqf2vg2zct-max.github.io/t/isometric-journey/）, 等轴测 · 产品故事（带图片帧）（https://tqf2vg2zct-max.github.io/t/fm-laundry/）, 产品发布 · 8 屏（https://tqf2vg2zct-max.github.io/t/product-launch/）, 硬件 + App · 带互动（https://tqf2vg2zct-max.github.io/t/hardware-app/）, 方法论 · 6 屏（https://tqf2vg2zct-max.github.io/t/methodology/）, 最小示例 · 3 屏（https://tqf2vg2zct-max.github.io/t/minimal/）
 - 本工具由 Jianshan 自行维护。
