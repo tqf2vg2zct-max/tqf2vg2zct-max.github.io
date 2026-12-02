@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<title>粘贴台：把 SVG 动效长图一键复制到公众号 · jianshan 公众号SVG</title>
+<meta name="description" content="把 AI agent 生成的公众号 SVG 动效文章放进来预览，一键复制，粘贴到公众号编辑器就能发布。文章只在你的浏览器里，不上传。">
+<link rel="canonical" href="http://localhost:8765/paste/">
+<meta property="og:title" content="粘贴台：把 SVG 动效长图一键复制到公众号 · jianshan 公众号SVG"><meta property="og:description" content="把 AI agent 生成的公众号 SVG 动效文章放进来预览，一键复制，粘贴到公众号编辑器就能发布。文章只在你的浏览器里，不上传。">
+<meta property="og:site_name" content="jianshan 公众号SVG · Jianshan"><meta property="og:url" content="http://localhost:8765/paste/">
+<meta property="og:image" content="http://localhost:8765/og.jpg">
+<style>
+:root{--paper:#F5F1E8;--ink:#25343A;--muted:#6F7B76;--line:#DCD6C8;--accent:#2F6D6A;--card:#fff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.7}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.14em;font-size:12px;color:var(--accent);text-transform:uppercase}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:15px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;background:var(--accent);color:#fff;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.phone{width:375px;max-width:100%;background:#111;border-radius:30px;padding:12px;box-shadow:0 24px 60px rgba(37,52,58,.25)}
+.screen{background:#fff;border-radius:20px;overflow:hidden;height:720px;overflow-y:auto}
+.screen h1{font-size:19px;line-height:1.4;margin:0;padding:16px 16px 4px;color:#111}
+.screen .meta{font-size:12px;color:#999;padding:0 16px 12px}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:28px 0 60px;color:var(--muted);font-size:14px}
+</style></head><body><div class="wrap"><nav><a href="/" style="margin:0;font-weight:700">jianshan 公众号SVG</a>
+<span><a href="/#works">作品</a><a href="/#templates">模板</a><a href="/paste/">粘贴台</a><a href="https://github.com/example/jianshan-wx-svg">GitHub</a><a href="https://example.com">Jianshan</a></span></nav></div>
+<div class="wrap" style="padding-top:28px">
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:var(--paper);padding:12px 0;z-index:5;border-bottom:1px solid var(--line)">
+<button class="btn" id="cp" onclick="cp()" disabled>复制到公众号</button>
+<button class="btn ghost" onclick="replay()">重播</button>
+<label class="btn ghost" style="cursor:pointer">打开 article.html<input type="file" accept=".html,.htm" id="file" hidden></label>
+<span id="msg" style="color:var(--accent)"></span></div>
+<div id="warn" style="display:none;margin-top:14px;padding:12px 14px;border:1px solid #d9a441;background:#fff8ea;border-radius:6px;font-size:14px"></div>
+<div id="drop" style="margin-top:24px;border:2px dashed var(--line);border-radius:10px;padding:60px 20px;text-align:center;color:var(--muted)">
+<p style="font-size:18px;margin:0 0 6px">把 agent 生成的 <b>article.html</b> 拖到这里</p>
+<p style="margin:0">或者让 agent 运行 <code>python3 tools/paste.py out/…/article.html</code>，会自动带着文章打开本页。文章只在你的浏览器里，不会上传。</p></div>
+<div style="display:flex;justify-content:center;margin-top:24px"><div class="phone" id="ph" style="display:none"><div class="screen" id="screen"><div id="art"></div></div></div></div>
+<ol style="max-width:640px;margin:36px auto 0;font-size:16px;color:var(--muted)">
+<li>点「复制到公众号」</li><li>公众号后台 →「新的创作」→「文章」，在正文里按 Ctrl / ⌘ + V</li>
+<li>填标题、上传封面，点「预览」发到手机检查，再群发</li></ol></div>
+<script>
+function copyHtml(html,ok,fail){
+  const done=()=>ok&&ok();
+  if(navigator.clipboard&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob(['请在公众号编辑器里粘贴'],{type:'text/plain'})})]).then(done,()=>legacy());
+  }else legacy();
+  function legacy(){const box=document.createElement('div');box.contentEditable='true';box.style.cssText='position:fixed;left:-9999px;top:0;width:375px';
+    box.innerHTML=html;document.body.appendChild(box);const r=document.createRange();r.selectNodeContents(box);
+    const s=getSelection();s.removeAllRanges();s.addRange(r);const k=document.execCommand('copy');s.removeAllRanges();box.remove();k?done():(fail&&fail());}
+}
+
+let src='';
+function show(html){src=html.trim();document.getElementById('drop').style.display='none';document.getElementById('ph').style.display='block';
+  document.getElementById('cp').disabled=false;
+  const w=document.getElementById('warn');
+  if(/file:\/\/|href="(?!https?:)[^"]+\.(jpe?g|png|gif|webp)"/i.test(src)){w.style.display='block';w.textContent='⚠️ 文章里有本地图片，粘进公众号会丢失。请先在 agent 里填公众号 AppID，用 --push 把图片传到微信图床。';}
+  replay();}
+function replay(){if(!src)return;const a=document.getElementById('art');a.innerHTML='';document.getElementById('screen').scrollTop=0;requestAnimationFrame(()=>a.innerHTML=src);}
+function cp(){copyHtml(src,()=>msg.textContent='已复制，去公众号编辑器里粘贴',()=>msg.textContent='复制失败，换 Chrome / Edge 再试');}
+async function fromHash(){const m=location.hash.match(/z=([A-Za-z0-9_-]+)/);if(!m)return;
+  try{let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+    const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+    const ds=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    show(await new Response(ds).text());}catch(e){msg.textContent='链接里的文章读不出来：'+e;}}
+function readFile(f){const r=new FileReader();r.onload=()=>show(r.result);r.readAsText(f,'utf-8');}
+document.getElementById('file').onchange=e=>e.target.files[0]&&readFile(e.target.files[0]);
+const d=document.getElementById('drop');['dragover','dragenter'].forEach(k=>addEventListener(k,e=>{e.preventDefault();d.style.borderColor='#2F6D6A';}));
+addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];f&&readFile(f);});
+fromHash();
+</script><div class='wrap'><footer><div class="wrap">jianshan 公众号SVG 由 <a href="https://example.com">Jianshan</a> 出品。Jianshan 自制版本。<br>
+代码 MIT 开源：<a href="https://github.com/example/jianshan-wx-svg">github.com/example/jianshan-wx-svg</a> · 推到草稿箱 ≠ 发布，发布永远由你自己点。</div></footer></div></body></html>
